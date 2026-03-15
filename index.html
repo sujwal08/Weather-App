@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sky — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="sky-default">
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app">
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input id="city-input" type="text" placeholder="Search city…" autocomplete="off" />
+        <button id="search-btn" aria-label="Search">→</button>
+      </div>
+      <div class="error-bar" id="error-bar"><span id="error-msg"></span></div>
+    </div>
+
+    <div class="loader" id="loader"><div class="loader-ring"></div></div>
+
+    <main class="weather-main" id="weather-main">
+
+      <div class="hero">
+        <div class="hero-left">
+          <p class="location-label" id="location-label"></p>
+          <h1 class="temp-display" id="temp-display"></h1>
+          <p class="condition-label" id="condition-label"></p>
+          <p class="date-label" id="date-label"></p>
+        </div>
+        <div class="hero-right">
+          <div class="weather-emoji" id="weather-emoji">🌤️</div>
+        </div>
+      </div>
+
+      <div class="unit-row">
+        <button class="unit-btn active" id="btn-c">°C</button>
+        <span class="unit-divider">/</span>
+        <button class="unit-btn" id="btn-f">°F</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-icon">💧</span>
+          <span class="stat-val" id="humidity"></span>
+          <span class="stat-label">Humidity</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🌬️</span>
+          <span class="stat-val" id="wind"></span>
+          <span class="stat-label">Wind</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🌡️</span>
+          <span class="stat-val" id="feels-like"></span>
+          <span class="stat-label">Feels like</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">👁️</span>
+          <span class="stat-val" id="visibility"></span>
+          <span class="stat-label">Visibility</span>
+        </div>
+      </div>
+
+      <div class="forecast-section">
+        <p class="section-title">5-Day Forecast</p>
+        <div class="forecast-grid" id="forecast-grid"></div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
